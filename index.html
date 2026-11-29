@@ -306,7 +306,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .7;
         <div class="q-body"><input type="text" id="q4" name="q4" autocomplete="off"></div>
       </div>
       <div class="q">
-        <label class="q-label" for="qphone"><span class="q-num">4½.</span><span>Phone number: <span class="q-hint">(Required. For official snuggle dispatch only.) 📞</span></span></label>
+        <label class="q-label" for="qphone"><span class="q-num">5.</span><span>Phone number: <span class="q-hint">(Required. For official snuggle dispatch only.) 📞</span></span></label>
         <div class="q-body"><input type="tel" id="qphone" name="qphone" autocomplete="tel" inputmode="tel" placeholder="(555) 143-0143"></div>
       </div>
     </section>
@@ -353,15 +353,15 @@ input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .7;
     <section class="section">
       <div class="section-head"><span class="section-letter">Section G</span><h2>Final Review</h2></div>
       <div class="q">
-        <label class="q-label" for="q18"><span class="q-num">18.</span>Why should your application be approved?</label>
+        <label class="q-label" for="q18"><span class="q-num">19.</span>Why should your application be approved?</label>
         <div class="q-body"><textarea id="q18" name="q18" rows="3"></textarea></div>
       </div>
       <div class="q">
-        <label class="q-label" for="q19"><span class="q-num">19.</span>Any special requests or additional information?</label>
+        <label class="q-label" for="q19"><span class="q-num">20.</span>Any special requests or additional information?</label>
         <div class="q-body"><textarea id="q19" name="q19" rows="3"></textarea></div>
       </div>
       <fieldset class="q">
-        <legend class="q-label"><span class="q-num">20.</span>On a scale of 1–10, how urgently do you require these services?</legend>
+        <legend class="q-label"><span class="q-num">21.</span>On a scale of 1–10, how urgently do you require these services?</legend>
         <div class="q-body">
           <div class="scale" id="scale"></div>
           <div class="scale-ends"><span>1 · mild interest</span><span>10 · send help</span></div>
@@ -445,7 +445,7 @@ document.querySelectorAll("fieldset[data-q]").forEach(fs => {
     `<label class="opt"><input type="${q.type}" id="q${n}-${i}" name="q${n}" value="${esc(o)}"><span>${esc(o)}</span></label>`
   ).join("");
   fs.innerHTML =
-    `<legend class="q-label"><span class="q-num">${n}.</span><span>${esc(q.text)}${q.hint ? ` <span class="q-hint">${esc(q.hint)}</span>` : ""}</span></legend>` +
+    `<legend class="q-label"><span class="q-num">${+n + 1}.</span><span>${esc(q.text)}${q.hint ? ` <span class="q-hint">${esc(q.hint)}</span>` : ""}</span></legend>` +
     `<div class="q-body"><div class="options">${opts}</div></div>`;
 });
 
@@ -503,11 +503,11 @@ function collect() {
   const val = id => (document.getElementById(id).value || "").trim();
   const picked = n => [...form.querySelectorAll(`input[name="q${n}"]:checked`)].map(i => i.value).join(", ");
   for (let n = 1; n <= 4; n++) out.push({ n: String(n), q: TEXT_QS[n], a: val("q" + n) });
-  out.push({ n: "4½", q: "Phone number", a: val("qphone") });
-  for (let n = 5; n <= 17; n++) out.push({ n: String(n), q: QUESTIONS[n].text, a: picked(n) });
-  out.push({ n: "18", q: TEXT_QS[18], a: val("q18") });
-  out.push({ n: "19", q: TEXT_QS[19], a: val("q19") });
-  out.push({ n: "20", q: "On a scale of 1–10, how urgently do you require these services?", a: picked(20) });
+  out.push({ n: "5", q: "Phone number", a: val("qphone") });
+  for (let n = 5; n <= 17; n++) out.push({ n: String(n + 1), q: QUESTIONS[n].text, a: picked(n) });
+  out.push({ n: "19", q: TEXT_QS[18], a: val("q18") });
+  out.push({ n: "20", q: TEXT_QS[19], a: val("q19") });
+  out.push({ n: "21", q: "On a scale of 1–10, how urgently do you require these services?", a: picked(20) });
   return out;
 }
 
@@ -543,7 +543,7 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const phone = document.getElementById("qphone").value.trim();
   if (phone.replace(/\D/g, "").length < 7) {
-    setNote("Question 4½ is mandatory. Snuggle dispatch cannot reach you without a phone number. 📞", true);
+    setNote("Question 5 is mandatory. Snuggle dispatch cannot reach you without a phone number. 📞", true);
     document.getElementById("qphone").focus();
     return;
   }
