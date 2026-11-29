@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Official Companionship Application. All applications are taken very seriously (not really).">
+<title>Snuggle Buddy Services™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;700;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+/* Layout: one paper application sheet on a heart-dotted desk; letterhead, lettered sections, office-use stamp box at the end */
+:root {
+  --desk: #fbe4e8;
+  --paper: #fffaf3;
+  --ink: #4a2530;
+  --ink-soft: #8a5d68;
+  --rose: #e2577c;
+  --rose-deep: #c23a61;
+  --blush: #fde0e7;
+  --line: #efc6d0;
+  --chip: #fff3f5;
+  --stamp: #d2335d;
+  --dot: rgba(226, 87, 124, .16);
+  --shadow: 0 1px 0 #f3d3da, 0 18px 40px -18px rgba(150, 40, 75, .35);
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-type: "Courier Prime", "Courier New", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #24151b; --paper: #33212a; --ink: #fbe7ec; --ink-soft: #d6aab6;
+    --rose: #ff86a6; --rose-deep: #ff9fb8; --blush: #4a2a36; --line: #5a3644;
+    --chip: #3b2631; --stamp: #ff6f93; --dot: rgba(255, 134, 166, .10);
+    --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --desk: #24151b; --paper: #33212a; --ink: #fbe7ec; --ink-soft: #d6aab6;
+  --rose: #ff86a6; --rose-deep: #ff9fb8; --blush: #4a2a36; --line: #5a3644;
+  --chip: #3b2631; --stamp: #ff6f93; --dot: rgba(255, 134, 166, .10);
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--desk);
+  background-image: radial-gradient(var(--dot) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+
+.sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.sheet::before { /* scalloped top edge */
+  content: "";
+  display: block;
+  height: 12px;
+  background: radial-gradient(circle at 10px -2px, var(--desk) 8px, transparent 8.5px) 0 0 / 20px 12px repeat-x;
+}
+
+/* ---------- Letterhead ---------- */
+.letterhead {
+  padding: 28px clamp(20px, 5vw, 48px) 28px;
+  border-bottom: 2px dashed var(--line);
+  display: grid;
+  gap: 14px;
+}
+.meta-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+  font-family: var(--f-type); font-size: 13px; color: var(--ink-soft);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.meta-row b { color: var(--rose-deep); font-weight: 700; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.seal {
+  flex: none; width: 74px; height: 74px; border-radius: 50%;
+  border: 2px solid var(--rose); display: grid; place-items: center;
+  font-size: 32px; position: relative; background: var(--blush);
+}
+.seal::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 50%;
+  border: 1px dashed var(--rose);
+}
+h1 {
+  font-family: var(--f-display); font-weight: 800; margin: 0;
+  font-size: clamp(30px, 6.4vw, 48px); line-height: 1.02; letter-spacing: -.01em;
+  color: var(--rose-deep); text-wrap: balance;
+}
+h1 sup { font-size: .38em; vertical-align: super; font-weight: 500; }
+.subtitle {
+  font-family: var(--f-display); font-style: italic; font-weight: 600;
+  font-size: 19px; color: var(--ink-soft); margin: 4px 0 0;
+}
+.intro { display: grid; gap: 10px; max-width: 62ch; }
+.intro p { margin: 0; }
+.intro .lead { font-weight: 800; font-size: 18px; }
+.intro .aside { font-family: var(--f-type); font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- Sections ---------- */
+form { padding: 8px clamp(20px, 5vw, 48px) 36px; }
+.section { padding-block: 26px 8px; display: grid; gap: 22px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-letter {
+  font-family: var(--f-type); font-weight: 700; font-size: 12px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--paper); background: var(--rose);
+  padding: 3px 9px; border-radius: 3px;
+}
+h2 {
+  font-family: var(--f-display); font-weight: 800; font-size: 22px; margin: 0;
+  letter-spacing: .01em; text-transform: uppercase; text-wrap: balance;
+}
+
+.q { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.q-label { display: flex; gap: 10px; font-weight: 700; font-size: 16.5px; padding: 0; }
+.q-num {
+  flex: none; font-family: var(--f-type); font-weight: 700; color: var(--rose-deep);
+  min-width: 2.2ch; font-variant-numeric: tabular-nums;
+}
+.q-hint {
+  display: inline-block; margin-left: 4px; font-family: var(--f-type); font-weight: 400;
+  font-size: 13px; color: var(--ink-soft);
+}
+.q-body { padding-left: calc(2.2ch + 10px); display: grid; gap: 8px; min-width: 0; }
+
+input[type="text"], input[type="tel"], textarea {
+  width: 100%; font: inherit; color: var(--ink);
+  background: transparent; border: 0; border-bottom: 2px dotted var(--rose);
+  padding: 6px 2px; border-radius: 0;
+  font-family: var(--f-type); font-size: 17px;
+}
+textarea {
+  min-height: 96px; resize: vertical; border: 1.5px solid var(--line); border-radius: 6px;
+  padding: 10px 12px; line-height: 28px;
+  background-image: repeating-linear-gradient(transparent 0 27px, var(--line) 27px 28px);
+  background-position: 0 9px; background-attachment: local;
+}
+input[type="text"]:focus, input[type="tel"]:focus, textarea:focus { outline: none; border-color: var(--rose-deep); background-color: var(--chip); }
+input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .7; }
+
+.options { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt span {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px 8px 10px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--chip);
+  cursor: pointer; font-weight: 600; font-size: 15px; line-height: 1.3;
+  transition: background .15s, border-color .15s, transform .15s;
+  user-select: none;
+}
+.opt span::before {
+  content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--rose);
+  border-radius: 4px; background: var(--paper); display: grid; place-items: center;
+  font-size: 12px; line-height: 1; color: var(--paper);
+}
+.opt input[type="radio"] + span::before { border-radius: 50%; }
+.opt span:hover { border-color: var(--rose); transform: translateY(-1px); }
+.opt input:checked + span { background: var(--blush); border-color: var(--rose); color: var(--ink); }
+.opt input:checked + span::before { content: "♥"; background: var(--rose); }
+.opt input:focus-visible + span { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+.scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 480px; }
+.scale .opt span {
+  justify-content: center; padding: 10px 0; border-radius: 10px; width: 100%;
+  font-family: var(--f-type); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.scale .opt span::before { display: none; }
+.scale .opt input:checked + span { background: var(--rose); color: var(--paper); }
+.scale-ends {
+  display: flex; justify-content: space-between; max-width: 480px;
+  font-family: var(--f-type); font-size: 12px; color: var(--ink-soft);
+}
+.scale-note { font-family: var(--f-type); font-size: 13px; color: var(--rose-deep); min-height: 1.4em; margin: 0; }
+
+/* ---------- Terms ---------- */
+.terms {
+  margin-top: 30px; padding: 20px 22px; border: 1.5px solid var(--line); border-radius: 8px;
+  background: var(--chip); display: grid; gap: 10px;
+}
+.terms h2 { font-size: 17px; }
+.terms ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-family: var(--f-type); font-size: 14.5px; }
+.agree { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; font-size: 15px; margin-top: 6px; cursor: pointer; }
+.agree input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--rose); flex: none; }
+
+.submit-row { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.submit {
+  font-family: var(--f-display); font-weight: 800; font-size: 19px; letter-spacing: .02em;
+  color: #fff; background: var(--rose-deep); border: 0; border-radius: 999px;
+  padding: 14px 28px; cursor: pointer; box-shadow: 0 6px 0 -1px var(--stamp);
+  transition: transform .12s, box-shadow .12s;
+}
+.submit:hover { transform: translateY(-1px); }
+.submit:active { transform: translateY(4px); box-shadow: 0 2px 0 -1px var(--stamp); }
+.submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.submit-note { font-family: var(--f-type); font-size: 13px; color: var(--ink-soft); margin: 0; }
+.submit-note.warn { color: var(--rose-deep); font-weight: 700; }
+
+/* ---------- Confirmation ---------- */
+.confirm {
+  border-top: 2px dashed var(--line);
+  padding: 34px clamp(20px, 5vw, 48px) 44px;
+  display: grid; gap: 14px; justify-items: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 70%, var(--blush), transparent 70%);
+}
+.confirm h2 { font-size: 24px; text-transform: none; font-family: var(--f-display); color: var(--rose-deep); }
+.confirm p { margin: 0; max-width: 52ch; }
+.confirm .good-news { font-weight: 800; font-size: 18px; }
+.stamp {
+  margin-top: 18px; display: inline-grid; gap: 2px; justify-items: center;
+  border: 5px double var(--stamp); color: var(--stamp); border-radius: 10px;
+  padding: 14px 26px 12px; transform: rotate(-8deg);
+  font-family: var(--f-type); font-weight: 700; text-transform: uppercase;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] .stamp { mix-blend-mode: normal; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp { mix-blend-mode: normal; } }
+.stamp .small { font-size: 13px; letter-spacing: .3em; }
+.stamp .big { font-size: clamp(28px, 7.5vw, 46px); line-height: 1.05; letter-spacing: .04em; }
+.stamp .tiny { font-size: 11px; letter-spacing: .18em; opacity: .85; }
+.confirm.thunk .stamp { animation: thunk .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes thunk {
+  0% { transform: rotate(-20deg) scale(2.4); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+.confirm.thunk .sheet-shake { animation: shake .3s .4s; }
+.review-again {
+  margin-top: 10px; background: none; border: 0; color: var(--rose-deep);
+  font-family: var(--f-type); font-size: 13px; text-decoration: underline; cursor: pointer;
+}
+.footer-fine {
+  text-align: center; font-family: var(--f-type); font-size: 11.5px; color: var(--ink-soft);
+  margin: 18px auto 0; max-width: 60ch; letter-spacing: .04em;
+}
+
+@media (max-width: 480px) {
+  .q-body { padding-left: 0; }
+  .scale { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .seal { width: 58px; height: 58px; font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+  <header class="letterhead">
+    <div class="meta-row">
+      <span>Form SBS-143 · Rev. ♥</span>
+      <span>Application <b>#00143</b></span>
+    </div>
+    <div class="brand">
+      <div class="seal" aria-hidden="true">💌</div>
+      <div>
+        <h1>Snuggle Buddy Services<sup>™</sup></h1>
+        <p class="subtitle">Official Companionship Application</p>
+      </div>
+    </div>
+    <div class="intro">
+      <p class="lead">Don't have a snuggle buddy or someone to go to the movies with? Good news: you do now.</p>
+      <p>Need someone to watch a movie with, grab food, hang out, or simply keep you company? You've come to the right place.</p>
+      <p class="aside">Please complete the application below. All applications are taken very seriously (not really).</p>
+    </div>
+  </header>
+
+  <form id="app" novalidate>
+    <!-- SECTION A -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section A</span><h2>Applicant Information</h2></div>
+      <div class="q">
+        <label class="q-label" for="q1"><span class="q-num">1.</span>Full name:</label>
+        <div class="q-body"><input type="text" id="q1" name="q1" autocomplete="off"></div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="q2"><span class="q-num">2.</span>Preferred nickname:</label>
+        <div class="q-body"><input type="text" id="q2" name="q2" autocomplete="off"></div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="q3"><span class="q-num">3.</span>What should we call you?</label>
+        <div class="q-body"><input type="text" id="q3" name="q3" autocomplete="off"></div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="q4"><span class="q-num">4.</span>No really, what should we call you?</label>
+        <div class="q-body"><input type="text" id="q4" name="q4" autocomplete="off"></div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="qphone"><span class="q-num">4½.</span><span>Phone number: <span class="q-hint">(Required. For official snuggle dispatch only.) 📞</span></span></label>
+        <div class="q-body"><input type="tel" id="qphone" name="qphone" autocomplete="tel" inputmode="tel" placeholder="(555) 143-0143"></div>
+      </div>
+    </section>
+
+    <!-- SECTION B -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section B</span><h2>Choose Your Service Provider</h2></div>
+      <fieldset class="q" data-q="5"></fieldset>
+    </section>
+
+    <!-- SECTION C -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section C</span><h2>Services Requested</h2></div>
+      <fieldset class="q" data-q="6"></fieldset>
+    </section>
+
+    <!-- SECTION D -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section D</span><h2>Movie Preferences</h2></div>
+      <fieldset class="q" data-q="7"></fieldset>
+      <fieldset class="q" data-q="8"></fieldset>
+      <fieldset class="q" data-q="9"></fieldset>
+    </section>
+
+    <!-- SECTION E -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section E</span><h2>Companion Preferences</h2></div>
+      <fieldset class="q" data-q="10"></fieldset>
+      <fieldset class="q" data-q="11"></fieldset>
+      <fieldset class="q" data-q="12"></fieldset>
+      <fieldset class="q" data-q="13"></fieldset>
+      <fieldset class="q" data-q="14"></fieldset>
+      <fieldset class="q" data-q="15"></fieldset>
+    </section>
+
+    <!-- SECTION F -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section F</span><h2>Scheduling</h2></div>
+      <fieldset class="q" data-q="16"></fieldset>
+      <fieldset class="q" data-q="17"></fieldset>
+    </section>
+
+    <!-- SECTION G -->
+    <section class="section">
+      <div class="section-head"><span class="section-letter">Section G</span><h2>Final Review</h2></div>
+      <div class="q">
+        <label class="q-label" for="q18"><span class="q-num">18.</span>Why should your application be approved?</label>
+        <div class="q-body"><textarea id="q18" name="q18" rows="3"></textarea></div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="q19"><span class="q-num">19.</span>Any special requests or additional information?</label>
+        <div class="q-body"><textarea id="q19" name="q19" rows="3"></textarea></div>
+      </div>
+      <fieldset class="q">
+        <legend class="q-label"><span class="q-num">20.</span>On a scale of 1–10, how urgently do you require these services?</legend>
+        <div class="q-body">
+          <div class="scale" id="scale"></div>
+          <div class="scale-ends"><span>1 · mild interest</span><span>10 · send help</span></div>
+          <p class="scale-note" id="scaleNote" aria-live="polite"></p>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- TERMS -->
+    <div class="terms">
+      <h2>Official Terms &amp; Conditions</h2>
+      <ol>
+        <li>All activities must be mutually agreed upon.</li>
+        <li>Movie selection disputes may be settled through rock-paper-scissors.</li>
+        <li>Snacks will NOT be provided unless paid for by the applicant.</li>
+        <li>Blanket theft will be documented.</li>
+        <li>Applications do not guarantee availability.</li>
+        <li>Good company and a good time are the primary objectives.</li>
+      </ol>
+      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agree"> I have read and agree to the Official Terms &amp; Conditions 🤝</label>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="submit" id="submitBtn">Submit Application 💌</button>
+      <p class="submit-note" id="submitNote">Processing time: 0–3 business snacks.</p>
+    </div>
+  </form>
+
+  <section class="confirm" id="confirm" hidden aria-live="polite">
+    <h2>Thank you for applying to Snuggle Buddy Services™!</h2>
+    <p>Your application has been successfully submitted and is awaiting review.</p>
+    <p class="good-news">Good news: Gavin and Nick meet all the requirements.</p>
+    <div class="stamp" role="img" aria-label="Status: Pending Approval">
+      <span class="small">★ Status ★</span>
+      <span class="big">Pending<br>Approval 💌</span>
+      <span class="tiny">App. #00143 · SBS Dept. of Cuddles</span>
+    </div>
+    <button type="button" class="review-again" id="reviewAgain">Review my answers</button>
+  </section>
+</main>
+<p class="footer-fine">Snuggle Buddy Services™ is a wholly unlicensed subsidiary of Being A Good Friend, Inc. Not valid where snacks are prohibited.</p>
+
+<script>
+const QUESTIONS = {
+  5: { text: "Who would you like to be assigned?", hint: "(Pick one.)", type: "radio",
+       opts: ["Gavin 🎬", "Nick 🍿", "Both (Premium Package™, double the snacks)"] },
+  6: { text: "What are you applying for?", hint: "(Pick ONE. Choose wisely.)", type: "radio",
+       opts: ["Movie companion 🎬", "Snuggle buddy 🧸", "Food date / snack runs 🍿", "Someone to hang out with", "Someone to talk to"] },
+  7: { text: "What genres do you enjoy?", hint: "(Select all that apply.)", type: "checkbox",
+       opts: ["Comedy", "Romance", "Horror", "Action", "Thriller", "Anything, I'm not picky"] },
+  8: { text: "Who gets to choose the movie?", type: "radio",
+       opts: ["Applicant", "Service provider", "Take turns", "Rock-paper-scissors"] },
+  9: { text: "Are snacks mandatory?", type: "radio",
+       opts: ["Absolutely", "Only if I don't have to share", "Only if they're provided", "I AM the snack"] },
+  10: { text: "What kind of company are you looking for?", type: "radio",
+       opts: ["Someone funny", "Someone who listens", "Someone adventurous", "Someone who enjoys relaxing", "A little bit of everything"] },
+  11: { text: "What type of guy are you looking for?", hint: "(Select all that apply.)", type: "checkbox",
+       opts: ["Tall 📏", "Funny (actually funny, not “thinks he's funny”)", "Golden retriever energy 🐶", "Mysterious and quiet",
+              "Gives his hoodie without being asked", "Good taste in movies (non-negotiable)", "Will share his fries 🍟",
+              "Doesn't matter, just show up with snacks"] },
+  12: { text: "Dealbreakers?", hint: "(Select all that apply.)", type: "checkbox",
+       opts: ["Talks during the movie", "Eats all the popcorn before it starts", "Bad texter", "Has never seen a classic movie",
+              "No dealbreakers, I'm desperate (kidding… mostly)"] },
+  13: { text: "Are comfortable silences acceptable?", type: "radio",
+       opts: ["Yes", "No, I talk too much", "Depends on the situation"] },
+  14: { text: "Do you steal blankets?", hint: "(Answer honestly. We will find out.)", type: "radio",
+       opts: ["Yes", "No", "Lying"] },
+  15: { text: "Preferred activity:", type: "radio",
+       opts: ["Movie night", "Going out to eat", "Going for a drive", "Exploring somewhere new", "Staying in and relaxing"] },
+  16: { text: "When are you usually available?", type: "radio",
+       opts: ["Weekdays", "Weekends", "Evenings", "Whenever there's an emergency snack craving"] },
+  17: { text: "How much notice is required?", type: "radio",
+       opts: ["Same day", "A day ahead", "A week ahead", "Depends on the plans"] },
+};
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.querySelectorAll("fieldset[data-q]").forEach(fs => {
+  const n = fs.dataset.q, q = QUESTIONS[n];
+  const opts = q.opts.map((o, i) =>
+    `<label class="opt"><input type="${q.type}" id="q${n}-${i}" name="q${n}" value="${esc(o)}"><span>${esc(o)}</span></label>`
+  ).join("");
+  fs.innerHTML =
+    `<legend class="q-label"><span class="q-num">${n}.</span><span>${esc(q.text)}${q.hint ? ` <span class="q-hint">${esc(q.hint)}</span>` : ""}</span></legend>` +
+    `<div class="q-body"><div class="options">${opts}</div></div>`;
+});
+
+const URGENCY = ["", "Noted. We'll get to it eventually.", "Casual. Respectable.", "A light craving.", "Mild yearning detected.",
+  "Solidly medium. Popcorn is warming.", "Things are getting serious.", "Please hold, we're finding the blankets.",
+  "Escalating to a supervisor.", "Code pink. Snacks are being dispatched.", "EMERGENCY. Both providers have been alerted. 🚨"];
+const scale = document.getElementById("scale");
+scale.innerHTML = Array.from({ length: 10 }, (_, i) =>
+  `<label class="opt"><input type="radio" id="q20-${i + 1}" name="q20" value="${i + 1}"><span>${i + 1}</span></label>`).join("");
+
+const form = document.getElementById("app");
+const scaleNote = document.getElementById("scaleNote");
+const KEY = "sbs-00143-draft";
+
+function updateScaleNote() {
+  const v = form.querySelector('input[name="q20"]:checked');
+  scaleNote.textContent = v ? URGENCY[+v.value] : "";
+}
+
+function save() {
+  const data = {};
+  form.querySelectorAll("input, textarea").forEach(el => {
+    if (el.type === "radio" || el.type === "checkbox") { if (el.checked) data[el.id] = true; }
+    else if (el.value) data[el.id] = el.value;
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+function load() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (!data) return;
+  Object.entries(data).forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.type === "radio" || el.type === "checkbox") el.checked = true; else el.value = v;
+  });
+  updateScaleNote();
+}
+load();
+
+form.addEventListener("input", () => { updateScaleNote(); save(); });
+form.addEventListener("change", () => { updateScaleNote(); save(); });
+
+const note = document.getElementById("submitNote");
+const confirmBox = document.getElementById("confirm");
+
+/* ---------- Sending to Formspree ---------- */
+const TEXT_QS = { 1: "Full name", 2: "Preferred nickname", 3: "What should we call you?", 4: "No really, what should we call you?",
+  18: "Why should your application be approved?", 19: "Any special requests or additional information?" };
+
+function collect() {
+  const out = [];
+  const val = id => (document.getElementById(id).value || "").trim();
+  const picked = n => [...form.querySelectorAll(`input[name="q${n}"]:checked`)].map(i => i.value).join(", ");
+  for (let n = 1; n <= 4; n++) out.push({ n: String(n), q: TEXT_QS[n], a: val("q" + n) });
+  out.push({ n: "4½", q: "Phone number", a: val("qphone") });
+  for (let n = 5; n <= 17; n++) out.push({ n: String(n), q: QUESTIONS[n].text, a: picked(n) });
+  out.push({ n: "18", q: TEXT_QS[18], a: val("q18") });
+  out.push({ n: "19", q: TEXT_QS[19], a: val("q19") });
+  out.push({ n: "20", q: "On a scale of 1–10, how urgently do you require these services?", a: picked(20) });
+  return out;
+}
+
+const FORMSPREE_URL = "https://formspree.io/f/xkjraknr";
+
+function setNote(text, warn) {
+  note.textContent = text;
+  note.classList.toggle("warn", !!warn);
+}
+
+function showConfirm() {
+  confirmBox.hidden = false;
+  confirmBox.classList.remove("thunk");
+  void confirmBox.offsetWidth;
+  confirmBox.classList.add("thunk");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  confirmBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+}
+
+const submitBtn = document.getElementById("submitBtn");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const phone = document.getElementById("qphone").value.trim();
+  if (phone.replace(/\D/g, "").length < 7) {
+    setNote("Question 4½ is mandatory. Snuggle dispatch cannot reach you without a phone number. 📞", true);
+    document.getElementById("qphone").focus();
+    return;
+  }
+  if (!document.getElementById("agree").checked) {
+    setNote("The Department of Cuddles requires you to accept the Terms & Conditions first. ☝️", true);
+    document.getElementById("agree").focus();
+    return;
+  }
+  submitBtn.disabled = true;
+  setNote("Filing your application in triplicate…");
+  const answers = collect();
+  const payload = {
+    _subject: "💌 New Snuggle Buddy application from " + (answers[0].a || answers[1].a || "a mystery applicant"),
+    "Application #": "00143",
+  };
+  answers.forEach(x => { payload[`${x.n}. ${x.q}`] = x.a || "(left blank)"; });
+  let ok = false;
+  try {
+    const res = await fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    ok = res.ok;
+    if (!ok) {
+      let msg = "";
+      try { const j = await res.json(); msg = (j.errors || []).map(e => e.message).join(" "); } catch (e) {}
+      setNote("Your application didn't go through" + (msg ? ": " + msg : ".") + " Please press Submit again.", true);
+    }
+  } catch (err) {
+    setNote("Your application didn't go through. Check your connection and press Submit again.", true);
+  }
+  submitBtn.disabled = false;
+  if (!ok) return;
+  setNote("Submitted! Your answers are on file with the Department of Cuddles.");
+  showConfirm();
+});
+
+document.getElementById("reviewAgain").addEventListener("click", () => {
+  document.getElementById("q1").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+</script>
+
+</body>
+</html>
