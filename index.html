@@ -464,7 +464,9 @@ function updateScaleNote() {
   scaleNote.textContent = v ? URGENCY[+v.value] : "";
 }
 
+let submitted = false;
 function save() {
+  if (submitted) return;
   const data = {};
   form.querySelectorAll("input, textarea").forEach(el => {
     if (el.type === "radio" || el.type === "checkbox") { if (el.checked) data[el.id] = true; }
@@ -576,6 +578,8 @@ form.addEventListener("submit", async e => {
   }
   submitBtn.disabled = false;
   if (!ok) return;
+  submitted = true;
+  try { localStorage.removeItem(KEY); } catch (e) {}
   setNote("Submitted! Your answers are on file with the Department of Cuddles.");
   showConfirm();
 });
