@@ -46,6 +46,7 @@ html { -webkit-text-size-adjust: 100%; }
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   background-color: var(--desk);
   background-image: radial-gradient(var(--dot) 2px, transparent 2.5px);
@@ -398,7 +399,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .7;
       <span class="big">Pending<br>Approval 💌</span>
       <span class="tiny">App. #00143 · SBS Dept. of Cuddles</span>
     </div>
-    <button type="button" class="review-again" id="reviewAgain">Review my answers</button>
+    <button type="button" class="review-again" id="startOver">Start a new application</button>
   </section>
 </main>
 <p class="footer-fine">Snuggle Buddy Services™ is a wholly unlicensed subsidiary of Being A Good Friend, Inc. Not valid where snacks are prohibited.</p>
@@ -580,12 +581,20 @@ form.addEventListener("submit", async e => {
   if (!ok) return;
   submitted = true;
   try { localStorage.removeItem(KEY); } catch (e) {}
+  form.reset();
+  updateScaleNote();
+  syncAgree();
+  submitted = false;
   setNote("Submitted! Your answers are on file with the Department of Cuddles.");
   showConfirm();
 });
 
-document.getElementById("reviewAgain").addEventListener("click", () => {
-  document.getElementById("q1").scrollIntoView({ behavior: "smooth", block: "center" });
+document.getElementById("startOver").addEventListener("click", () => {
+  confirmBox.hidden = true;
+  confirmBox.classList.remove("thunk");
+  setNote("Processing time: 0–3 business snacks.");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 });
 </script>
 
