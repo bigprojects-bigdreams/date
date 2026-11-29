@@ -210,6 +210,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .7;
 .submit:hover { transform: translateY(-1px); }
 .submit:active { transform: translateY(4px); box-shadow: 0 2px 0 -1px var(--stamp); }
 .submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.submit.locked { background: var(--line); color: var(--ink-soft); box-shadow: none; cursor: not-allowed; }
+.submit.locked:hover, .submit.locked:active { transform: none; }
 .submit-note { font-family: var(--f-type); font-size: 13px; color: var(--ink-soft); margin: 0; }
 .submit-note.warn { color: var(--rose-deep); font-weight: 700; }
 
@@ -523,6 +525,17 @@ function showConfirm() {
 }
 
 const submitBtn = document.getElementById("submitBtn");
+const agreeBox = document.getElementById("agree");
+function syncAgree() {
+  const ok = agreeBox.checked;
+  submitBtn.classList.toggle("locked", !ok);
+  submitBtn.setAttribute("aria-disabled", String(!ok));
+  submitBtn.textContent = ok ? "Submit Application 💌" : "🔒 Accept the Terms to Submit";
+  if (ok && note.classList.contains("warn") && /Terms/.test(note.textContent)) setNote("Terms accepted. You may proceed. 🤝");
+}
+agreeBox.addEventListener("change", syncAgree);
+syncAgree();
+
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const phone = document.getElementById("qphone").value.trim();
@@ -531,9 +544,9 @@ form.addEventListener("submit", async e => {
     document.getElementById("qphone").focus();
     return;
   }
-  if (!document.getElementById("agree").checked) {
-    setNote("The Department of Cuddles requires you to accept the Terms & Conditions first. ☝️", true);
-    document.getElementById("agree").focus();
+  if (!agreeBox.checked) {
+    setNote("The Department of Cuddles requires you to accept the Terms & Conditions before submitting. ☝️", true);
+    agreeBox.focus();
     return;
   }
   submitBtn.disabled = true;
@@ -544,6 +557,7 @@ form.addEventListener("submit", async e => {
     "Application #": "00143",
   };
   answers.forEach(x => { payload[`${x.n}. ${x.q}`] = x.a || "(left blank)"; });
+  payload["Terms & Conditions"] = "Accepted ✅";
   let ok = false;
   try {
     const res = await fetch(FORMSPREE_URL, {
